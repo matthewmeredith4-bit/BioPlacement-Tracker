@@ -2,7 +2,7 @@
 
 An independent, student-built tracker of year-long industrial placements for bioscience students across the UK and Ireland, including Northern Ireland.
 
-**View the tracker:** https://matthewmeredith4-bit.github.io/bio-placement-tracker/
+**View the tracker:** https://matthewmeredith4-bit.github.io/BioPlacement-Tracker/
 
 ## What it does
 

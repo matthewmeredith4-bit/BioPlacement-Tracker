@@ -1,2 +1,26 @@
-# BioPlacement-Tracker
-Independant bioplacement tracker for students
+# Bioscience Placement Tracker 2027/28 (UK & Ireland)
+
+An independent, student-built tracker of year-long industrial placements for bioscience students across the UK and Ireland, including Northern Ireland.
+
+**View the tracker:** https://matthewmeredith4-bit.github.io/bio-placement-tracker/
+
+## What it does
+
+- Lists over 300 placement-year roles from around 150 employers, with 34 in Northern Ireland
+- Filter by sector, type of role, degree subject, location and status
+- Map of where roles are based
+- Deadlines by month, with calendar reminders you can download
+- A personal shortlist, saved only in your own browser
+
+## Things to know
+
+- This is an early draft and is not an official university resource.
+- It does not cover every employer yet.
+- Some closing dates are estimates based on last year's cycle. These are labelled "Expected".
+- Employers can change dates without notice, so always check the employer's own page before applying.
+
+## Suggest a role or report a problem
+
+Email matthewmeredith4@gmail.com with the employer, role title, closing date and a link to the advert. Every suggestion is checked before it is added.
+
+Built by Matthew Meredith, BSc Biological Sciences with Professional Studies.

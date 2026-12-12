@@ -1,0 +1,44 @@
+name: Weekly refresh
+
+# Runs every Monday at 06:17 UK time (05:17 UTC in winter) and whenever you press
+# "Run workflow" on the Actions tab. Free on public repositories. No AI, no paid APIs.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/placements.csv"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate the CSV, close past deadlines, rebuild the page
+        if: github.event_name == 'push'
+        run: python3 tools/build.py
+      - name: Same, plus a check of every link
+        if: github.event_name != 'push'
+        run: python3 tools/build.py --check-links
+      - name: Commit only if something changed
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "placement-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ index.html
+          git commit -m "Weekly refresh: statuses and links ($(date -u +%Y-%m-%d))"
+          git push

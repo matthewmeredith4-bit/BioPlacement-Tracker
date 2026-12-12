@@ -24,3 +24,7 @@ An independent, student-built tracker of year-long industrial placements for bio
 Email matthewmeredith4@gmail.com with the employer, role title, closing date and a link to the advert. Every suggestion is checked before it is added.
 
 Built by Matthew Meredith, BSc Biological Sciences with Professional Studies.
+
+## Maintaining it
+
+The listings live in [`data/placements.csv`](data/placements.csv). Edit that file (on github.com is fine) and a free GitHub Actions job validates it and rebuilds the page. The same job runs every Monday to close past deadlines and check links. No AI or paid services are needed. See [`data/README.md`](data/README.md) for the columns and [`docs/NEXT.md`](docs/NEXT.md) for what's next.
